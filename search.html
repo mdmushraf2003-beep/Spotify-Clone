@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Spotify login</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content ="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="style1.css">
+</head>
+<body class="bg-black text-white">
+     <!-----------------------------mobile ----------------------------------------------->
+    <div class="offcanvas offcanvas-start bg-dark text-white w-75" tabindex="-1" id="sidebar">
+
+        <div class="offcanvas-header">
+            <div>
+                <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 50px;height: 50px;">
+                  <strong>M</strong>
+                </div>
+            <h5 class="mt-2 mb-0">Mohammed Mushraf</h5>
+            <small class="text-secondary">Profile</small>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+    <div class="offcanvas-body">
+            
+             <ul class="nav flex-column gap-2">
+
+            <li>
+                <a href="home.html" class="nav-link text-white sidebar-link"><i class="bi bi-house-fill me-2"></i>Home</a>
+            </li>
+            <li>
+                <a href="search.html" class="nav-link text-white sidebar-link"><i class="bi bi-search me-2"></i>Search</a>
+            </li>
+        </ul>
+
+        <ul class="nav flex-column gap-2">
+
+            <li>
+                <button type="button" class="btn btn-link nav-link text-white sidebar-link text-start"data-bs-toggle="modal" data-bs-target="#createPlaylistModal">
+                  <i class="bi bi-plus-square-fill me-2"></i>Create Playlist
+                </button>
+            </li>
+            <li>
+                <a href="liked.html" class="nav-link text-white sidebar-link"><i class="bi bi-heart-fill me-2"></i>Liked Songs</a>
+            </li>
+        </ul>
+        
+        <hr class="border-secondary">
+
+        <ul class="nav flex-column gap-1">
+            <li>
+                <a href="my_playlist.html" class="nav-link text-white sidebar-link"><i class="bi bi-music-note-list me-2"></i>My Playlist</a>
+            </li>
+            <li>
+                <a href="artist.html" class="nav-link text-white sidebar-link"><i class="bi bi-music-note-list me-2"></i>Popular artist</a>
+            </li>
+          
+        </ul>
+
+        </div>
+    </div>
+
+
+     <!-----------------------------top navigation------------------------------------------------->
+
+        <nav class="navbar navbar-dark bg-black sticky-top px-2">
+          <div class="container-fluid d-flex align-items-center flex-nowrap p-0">
+
+            <button class="btn btn-dark d-lg-none flex-shrink-0 p-0" data-bs-toggle="offcanvas" data-bs-target="#sidebar">
+                <i class="bi bi-list fs-3"></i>
+            </button>  
+
+            <div class="d-none d-md-flex align-items-center">
+            <i class="bi bi-spotify text-success fs-3"></i>
+            <strong class="ms-2 fs-5">Spotify</strong>
+            </div>
+
+            <div class="d-none d-md-flex gap-2">
+                <button class="btn btn-dark rounded-circle"><i class="bi bi-chevron-left"></i></button>
+                <button class="btn btn-dark rounded-circle"><i class="bi bi-chevron-right"></i></button>
+            </div>
+
+            <form class="d-flex flex-grow-1 mx-2" style="max-width: 550px;">
+
+                <div class="input-group">
+                    <span class="input-group-text bg-dark text-white border-0">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="search" class="form-control bg-dark text-white border-0" placeholder="What do you want to play?">
+                </div>
+
+            </form>
+
+            <div class="d-flex align-items-center gap-1">
+
+                 <a href="premium.html" class="btn btn-outline-light rounded-pill px-3 me-3 flex-shrink-0">Premium</a>
+                  <a href="profile.html" class="btn btn-secondary rounded-circle">M</a>
+
+            </div>
+          </div>
+
+        </nav>
+
+
+
+    <!-----------------------------desktop sidebar---------------------------------------->
+    <div class="container-fluid">
+    <div class="row">
+
+    <aside class="d-none d-lg-block position-fixed start-0 vh-100 bg-dark p-3" style="width: 240px;top: 56px;">
+
+        <ul class="nav flex-column gap-2">
+
+            <li>
+                <a href="home.html" class="nav-link text-white sidebar-link"><i class="bi bi-house-fill me-2"></i>Home</a>
+            </li>
+            <li>
+                <a href="search.html" class="nav-link text-white sidebar-link"><i class="bi bi-search me-2"></i>Search</a>
+            </li>
+        </ul>
+
+        <ul class="nav flex-column gap-2">
+
+            <li>
+                <button type="button" class="btn btn-link nav-link text-white sidebar-link text-start"data-bs-toggle="modal" data-bs-target="#createPlaylistModal">
+                  <i class="bi bi-plus-square-fill me-2"></i>Create Playlist
+                </button>
+            </li>
+            <li>
+                <a href="liked.html" class="nav-link text-white sidebar-link"><i class="bi bi-heart-fill me-2"></i>Liked Songs</a>
+            </li>
+        </ul>
+        
+        <hr class="border-secondary">
+
+        <ul class="nav flex-column gap-1">
+            <li>
+                <a href="my_playlist.html" class="nav-link text-white sidebar-link"><i class="bi bi-music-note-list me-2"></i>My Playlist</a>
+            </li>
+            <li>
+                <a href="artist.html" class="nav-link text-white sidebar-link"><i class="bi bi-music-note-list me-2"></i>Popular artist</a>
+            </li>
+           
+        </ul>
+
+    </aside>
+
+    <!------------------ main-------------- -->
+
+<main class="main-content">
+
+<div class="container-fluid py-4">
+
+        <h3 class="fw-bold mb-4">Search</h3>
+    <!-- Search Box -->
+
+    <div class="input-group mb-5">
+
+        <span class="input-group-text bg-dark text-white border-0">
+            <i class="bi bi-search"></i>
+        </span>
+        <input type="search" class="form-control bg-dark text-white border-0" placeholder="What do you want to play?">
+    </div>
+    <h2 class="fw-bold mb-4">Browse all</h2>
+
+
+    <!-- -------------browse----------------- -->
+
+    <div class="row g-3">
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="rounded-3 p-3 bg-danger search-category" style="height:170px;">
+                <h4 class="fw-bold">Music</h4>
+                <div class="text-end mt-4">
+                    <i class="bi bi-music-note-beamed fs-1"></i>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="rounded-3 p-3 bg-primary search-category" style="height:170px;">
+                <h4 class="fw-bold">   Podcasts</h4>
+                <div class="text-end mt-4">
+                    <i class="bi bi-mic-fill fs-1"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="rounded-3 p-3 bg-success search-category"style="height:170px;">
+                <h4 class="fw-bold">Tamil</h4>
+                <div class="text-end mt-4">
+                    <i class="bi bi-music-note-list fs-1"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="rounded-3 p-3 bg-warning text-dark search-category" style="height:170px;">
+                <h4 class="fw-bold">Trending</h4>
+                <div class="text-end mt-4">
+                    <i class="bi bi-fire fs-1"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="rounded-3 p-3 bg-info text-dark search-category"style="height:170px;">
+                <h4 class="fw-bold"> Charts</h4>
+                <div class="text-end mt-4">
+                    <i class="bi bi-bar-chart-fill fs-1"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="rounded-3 p-3 bg-secondary search-category" style="height:170px;">
+                <h4 class="fw-bold">New Releases</h4>
+                <div class="text-end mt-4">
+                    <i class="bi bi-stars fs-1"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="rounded-3 p-3 bg-danger-subtle text-dark search-category"style="height:170px;">
+                <h4 class="fw-bold">  Tamil Hits</h4>
+                <div class="text-end mt-4">
+                    <i class="bi bi-heart-fill fs-1"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="rounded-3 p-3 bg-dark border border-secondary search-category" style="height:170px;">
+                <h4 class="fw-bold">  Mood</h4>
+                <div class="text-end mt-4">
+                    <i class="bi bi-emoji-smile-fill fs-1"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <section class="mt-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="fw-bold mb-0">Tamil Music </h3>
+            <a href="#" class="text-secondary  text-decoration-none"> Show all</a>
+        </div>
+
+
+        <div class="row g-3">
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2 search-artist">
+                <div class="bg-dark rounded-3 p-2">
+                    <img src="images4/mix3.jpg" class="img-fluid rounded mb-2" style="aspect-ratio:1/1; object-fit:cover;">
+                    <h6 class="mb-1">Tamil Hits</h6>
+                    <small class="text-secondary">  Popular Tamil songs</small>
+                </div>
+            </div>
+
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2 search-artist">
+                <div class="bg-dark rounded-3 p-2">
+                    <img src="images6/pla2.jpg" class="img-fluid rounded mb-2" style="aspect-ratio:1/1; object-fit:cover;">
+                    <h6 class="mb-1">Love Songs</h6>
+                    <small class="text-secondary">Tamil love hits</small>
+                </div>
+            </div>
+
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2 search-artist">
+                <div class="bg-dark rounded-3 p-2">
+                    <img src="images4/mix5.jpg" class="img-fluid rounded mb-2" style="aspect-ratio:1/1; object-fit:cover;">
+                    <h6 class="mb-1">Melody </h6>
+                    <small class="text-secondary"> Best melodies</small>
+                </div>
+            </div>
+
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2 search-artist">
+                <div class="bg-dark rounded-3 p-2">
+                    <img src="images4/mix6.jpg" class="img-fluid rounded mb-2" style="aspect-ratio:1/1; object-fit:cover;">
+                    <h6 class="mb-1">Hits</h6>
+                    <small class="text-secondary"> Tamil trending</small>
+                </div>
+            </div>
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2 search-artist">
+                <div class="bg-dark rounded-3 p-2">
+                    <img src="images4/mix2.jpg"class="img-fluid rounded mb-2"style="aspect-ratio:1/1; object-fit:cover;">
+                    <h6 class="mb-1">Party</h6>
+                    <small class="text-secondary">Party songs</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+<!---------------trending------------------------------------->
+
+    <section class="mt-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="fw-bold">Trending now</h3>
+            <a href="#" class="text-secondary text-decoration-none">Show all</a>
+        </div>
+
+        <div class="list-group">
+            <div class="list-group-item bg-dark text-white border-0 mb-2 rounded trending-song">
+
+                <div class="d-flex align-items-center">
+                    <strong class="me-3"> 01</strong>
+                     <img src="images6/pla3.jpg" class="rounded" style="width:50px;height:50px;object-fit: cover;" alt="trending">
+
+                    <div class="ms-3">
+                        <h6 class="mb-0">Trending Song</h6>
+                        <small class="text-secondary">Tamil Artist</small>
+                    </div>
+
+                    <button class="btn btn-dark rounded-circle ms-auto">
+                        <i class="bi bi-play-fill"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="list-group-item bg-dark text-white border-0 mb-2 rounded trending-song">
+
+                <div class="d-flex align-items-center">
+                    <strong class="me-3">02</strong>
+
+                    <img src="images4/mix8.jpg" class="rounded" style="width:50px;height:50px;object-fit: cover;" alt="trending">
+
+                    <div class="ms-3">
+                        <h6 class="mb-0">Latest Hit</h6>
+                        <small class="text-secondary">Tamil Artist</small>
+                    </div>
+                    <button class="btn btn-dark rounded-circle ms-auto">
+                        <i class="bi bi-play-fill"></i>
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="list-group-item bg-dark text-white border-0 rounded trending-song">
+
+                <div class="d-flex align-items-center">
+                    <strong class="me-3">03</strong>
+
+                     <img src="images5/img5.jpg" class="rounded" style="width:50px;height:50px;object-fit: cover;" alt="trending">
+
+                    <div class="ms-3">
+                        <h6 class="mb-0">New Tamil Song</h6>
+                        <small class="text-secondary"> Tamil Artist</small>
+                    </div>
+
+                    <button class="btn btn-dark rounded-circle ms-auto">
+                        <i class="bi bi-play-fill"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+<!-------------------------------------popular artist------------------------------------------>
+
+    <section class="mt-5">
+
+        <h3 class="fw-bold mb-3">Popular artists</h3>
+
+        <div class="row g-3">
+
+            <div class="col-6 col-md-3 col-lg-2 text-center">
+                <div class="bg-dark rounded-3 p-3 search-artist">
+                    <img src="images6/pla4.jpg" class="rounded-circle mx-auto mb-3 d-block"style="width:120px;height:120px;object-fit-cover"> 
+                    <h6>Popular Artist</h6>
+                    <small class="text-secondary">Artist</small>
+                </div>
+            </div>
+
+
+            <div class="col-6 col-md-3 col-lg-2 text-center">
+                <div class="bg-dark rounded-3 p-3 search-artist">
+                    <img src="images6/pla5.jpg" class="rounded-circle mx-auto mb-3 d-block"style="width:120px;height:120px;object-fit-cover"> 
+                    <h6>Tamil Artist</h6>
+                    <small class="text-secondary">Artist</small>
+                </div>
+            </div>
+
+
+            <div class="col-6 col-md-3 col-lg-2 text-center">
+                <div class="bg-dark rounded-3 p-3 search-artist">
+                    <img src="images6/pla6.jpg" class="rounded-circle mx-auto mb-3 d-block"style="width:120px;height:120px;object-fit-cover"> 
+                    <h6>Music Artist </h6>
+                    <small class="text-secondary"> Artist</small>
+                </div>
+            </div>
+
+
+            <div class="col-6 col-md-3 col-lg-2 text-center search-artist">
+                <div class="bg-dark rounded-3 p-3">
+                    <img src="images4/anirudh.jpg" class="rounded-circle mx-auto mb-3 d-block"style="width:120px;height:120px;object-fit-cover"> 
+                    <h6>Singer</h6>
+                    <small class="text-secondary">Artist</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    
+<!-- ---------------------------Create Playlist Modal-------------------------------- -->
+ 
+<div class="modal fade" id="createPlaylistModal" tabindex="-1"
+     aria-labelledby="createPlaylistModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content bg-dark text-white">
+
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title fw-bold" id="createPlaylistModalLabel">Create Playlist</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="text-center mb-4">
+                    <i class="bi bi-music-note-list text-success display-4"></i>
+                </div>
+                <label class="form-label">Playlist Name</label>
+                <input type="text" class="form-control bg-secondary text-white border-0" placeholder="Enter playlist name">
+                <label class="form-label mt-3">Description</label>
+                <textarea class="form-control bg-secondary text-white border-0" rows="3" placeholder="Add a description"></textarea>
+
+            </div>
+
+            <div class="modal-footer border-secondary">
+                <button type="button"class="btn btn-outline-light rounded-pill"data-bs-dismiss="modal">Cancel</button>
+                <button type="button"class="btn btn-success rounded-pill px-4"> Create</button>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+    <div style="height:80px;"></div>
+
+
+
+</main>
+
+
+<!-----------------------------------Music player-------------------------------------------->
+
+<div class="fixed-bottom bg-black text-white border-top border-secondary p-2">
+
+    <!-- Top Row -->
+    <div class="row align-items-center g-1">
+
+        <div class="col-5 col-md-4">
+
+            <div class="d-flex align-items-center gap-2">
+                <button type="button"class="btn p-0 border-0 flex-shrink-0"data-bs-toggle="modal"data-bs-target="#songInfoModal">
+                <img src="images/hangova.jpg"class="rounded"width="45"height="45"alt="Hangover album cover">
+               </button>
+
+                <div class="text-truncate">
+                    <b class="d-block text-truncate">Hangover</b>
+                    <small class="text-secondary text-truncate d-block">Anirudh Ravichander</small>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Controls -->
+        <div class="col-4 col-md-4">
+
+            <div class="d-flex justify-content-center align-items-center gap-1">
+                <button class="btn btn-dark text-white p-1"><i class="bi bi-skip-start-fill"></i></button>
+                <button class="btn btn-light rounded-circle p-1"><i class="bi bi-play-fill"></i></button>
+                <button class="btn btn-dark text-white p-1"><i class="bi bi-skip-end-fill"></i></button>
+            </div>
+
+        </div>
+
+
+        <!-- Volume -->
+        <div class="col-3 col-md-4">
+
+            <div class="d-flex align-items-center justify-content-end gap-1">
+                <i class="bi bi-volume-up-fill"></i>
+                <input type="range"class="form-range m-0" style="width: 55px;">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Progress -->
+    <div class="d-flex align-items-center justify-content-center gap-2 mt-1">
+
+        <small class="text-secondary">1:26</small>
+        <div class="progress"style="height: 4px; width: 45%;">
+            <div class="progress-bar bg-success" style="width: 45%;"></div>
+        </div>
+        <small class="text-secondary">3:45</small>
+
+    </div>
+
+</div>
+
+<!----------------------modal------------------------->
+
+<div class="modal fade" id="songInfoModal" tabindex="-1" aria-labelledby="songInfoModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-top">
+        <div class="modal-content bg-dark text-white">
+
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title fw-bold" id="songInfoModalLabel">About this song</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body text-center">
+                <img src="images/hangova.jpg" class="rounded-3 img-fluid mb-4"style="max-width:220px;">
+                <h3 class="fw-bold">Hangova</h3>
+                <p class="text-success mb-1">Anirudh Ravichander</p>
+                
+                <hr class="border-secondary">
+
+                <div class="row text-center mt-3">
+
+                    <div class="col-4">
+                        <i class="bi bi-calendar3 text-success fs-4"></i>
+                        <p class="small text-secondary mt-2 mb-0">Released</p>
+                        <p class="mb-0">2026</p>
+                    </div>
+
+                     <div class="col-4">
+                        <i class="bi bi-clock text-success fs-4"></i>
+                        <p class="small text-secondary mt-2 mb-0">Duration</p>
+                        <p class="mb-0">3:45</p>
+                    </div>
+
+                     <div class="col-4">
+                        <i class="bi bi-music-note text-success fs-4"></i>
+                        <p class="small text-secondary mt-2 mb-0">Genre</p>
+                        <p class="mb-0">Tamil</p>
+                    </div>
+
+                </div>
+
+                <hr class="border-secondary">
+                <p class="text-secondary small mb-0">Listen and enjoy the music by anirudh</p>
+
+            </div>
+
+            <div class="modal-footer border-secondary">
+                <button type="button" class="btn btn-success rounded-pill px-4"data-bs-dismiss="modal">
+                    <i class="bi bi-play-fill"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

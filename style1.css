@@ -1,0 +1,256 @@
+body{background: #121212;
+min-height: 100vh;}
+.login-card{
+    width: 100%;
+    max-width:400px
+}
+.spotify-logo{
+    font-size: 55px;
+    color: #1ed760;
+}
+.btn-success{
+    background-color: #1ed760;
+    border-color: #1ed760;
+    color: #000;
+}
+.premium-link{transition: 0.2s;}
+.premium-link:hover{
+    color: #fff !important;
+    text-decoration: none !important;
+}
+@media (max-width:575px){
+    .navbar form{min-width: 0;}
+    .navbar .form-control{min-width: 0;}
+}
+.main-content{
+    margin-left: 240px;
+    width: calc(100% - 240px);
+    padding-right: 20px;
+}
+@media (max-width:991px){
+    .main-content{
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+.card-img-top{
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+.song-card{
+    transition: transform 0.3s ease,box-shadow 0.3s ease;
+}
+.song-card:hover{
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 0 10px rgba(29,185,84,0.5),
+    0 0 25px rgba(29,185,84,0.4);
+}
+
+.carousel-inner{overflow: hidden;}
+.carousel .row {margin: 0;}
+.carousel-control-prev,.carousel-control-next{
+    width: 40px;
+    height: 40px;
+    top: 40%;
+    background-color: #181818;
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    background-color: #282828;
+}
+
+/*..........show button when hover carousel..............*/
+#recentlyPlayed:hover .carousel-control-prev,
+#recentlyPlayed:hover .carousel-control-next{
+    opacity: 1;
+}
+#trendingSongs:hover .carousel-control-prev,
+#trendingSongs:hover .carousel-control-next{
+    opacity: 1;
+}
+#popularAlbums:hover .carousel-control-prev,
+#popularAlbums:hover .carousel-control-next{
+    opacity: 1;
+}
+#madeForYou:hover .carousel-control-prev,
+#madeForYou:hover .carousel-control-next{
+    opacity: 1;
+}
+#charts:hover .carousel-control-prev,
+#charts:hover .carousel-control-next{
+    opacity: 1;
+}
+#newReleases:hover .carousel-control-prev,
+#newReleases:hover .carousel-control-next{
+    opacity: 1;
+}
+
+/*...............................playlist..................................*/
+
+.playlist-song{
+    transition: 0.3s;
+    cursor: pointer;
+}
+.playlist-song:hover{
+    background: #282828 !important;
+}
+.platlist-song:hover .play-icon{
+    opacity: 1;
+}
+
+.recommended-card{
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+.recommended-card:hover{
+    transform: translateY(-5px);
+    background-color: #282828 !important;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+.recommended-card img{
+    transition: transform 0.3s ease;
+}
+.recommended-card:hover img{
+    transform: scale(1.08);
+}
+.sidebar-link{
+    transition: 0.3s;
+    border-radius: 6px;
+}
+.sidebar-link:hover{
+    background: #ceb5b5;
+}
+@media (max-width:991px){
+    footer{
+        margin-left:0 !important ;
+        width: 100% !important;
+    }
+    .liked-heart{
+        display: none !important;
+    }
+}
+/*...................search....................................*/
+.search-category{
+    transition: 0.3s;
+    cursor: pointer;
+}
+.search-category:hover{
+    transform: scale(1.03);
+}
+.trending-song{
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+.trending-song:hover{
+    background-color: #897a7a !important;
+}
+.search-artist{
+    transition: 0.3s ease;
+    cursor:pointer;
+}
+.search-artist:hover{
+    transform: translateY(-5px);
+    background-color: #282828 !important;
+}
+.search-artist img{
+    transition: 0.3s ease;
+}
+.search-artist:hover img{
+    transform: scale(1.05);
+}
+.home-card{
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+.home-card:hover{
+    transform: translateY(-5px);
+    background-color: #282828 !important;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+/*....................................premium.............................................*/
+.premium-hero{background: #121212;}
+.premium-title{color: #fff;}
+.premium-icon{color: #0a1d24;}
+.premium-btn:hover{
+    background: #1db954;
+    border-color: #1db954;
+    color: #000;
+}
+.plan-btn:hover{
+    background: #fff;
+    color: #000;
+}
+.premium-card{transition: 0.3s;}
+.premium-card:hover{
+    transform: translateY(-8px);
+    border-color: #1db954 !important;
+}
+.premium-card .btn:hover{
+    background-color: #1db954;
+    border-color: #1db954;
+    color: #000;
+}
+.premium-benefit{
+    transition:0.3s;
+}
+.premium-benefit:hover{
+    transform: translateY(-6px);
+    border: 1px solid #1db954;
+}
+/*...................profile...........................*/
+.profile-header{
+    background: linear-gradient(135deg,#021a1a,#6d7979);
+}
+.profile-icon{
+    font-size: 180px;
+    color: #6c757d;
+}
+.playlist-card{
+    transition: 0.3s;
+}
+.playlist-card:hover{
+    transform: translateY(-5px);
+}
+.recent-song{transition: 0.3s;}
+.recent-song:hover{transform: translateX(5px);}
+
+/*..........................artist....................................*/
+.artist-img{width: 220px;
+height: 220px;
+object-fit: cover;
+transition: 0.3s;}
+.artist-img:hover{
+    transform: scale(1.05);
+}
+.artist-header{
+    background: linear-gradient(135deg,#62b5b5,#121212);
+}
+.list-group-item{
+    transition: .2s;
+}
+.list-group-item:hover{
+    background-color: #242424 !important;
+    transform: translateX(5px);
+}
+
+.artist-card{
+    transition: transform 0.3s ease,box-shadow 0.3s ease;
+}
+.artist-card:hover{
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(29,185,84,0.25);
+}
+.form-control::placeholder{
+    color: #adb5bd;
+    opacity: 1;
+}
+
+
+
+
+
